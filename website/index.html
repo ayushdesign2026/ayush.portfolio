@@ -321,6 +321,78 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 .mgmeta div{background:#0d0b09;padding:12px max(2vw,14px)}.mgmeta dt{font:800 10px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8f8073}.mgmeta dd{margin:2px 0 0;font-weight:700;font-size:14px}
 @media(max-width:860px){.magbody{grid-template-columns:minmax(0,1fr)}.mcov{width:56%;max-width:240px}.mspread{min-height:0}.mgmeta{grid-template-columns:repeat(2,minmax(0,1fr))}.mgp{max-height:calc(100svh - 300px)}}
 @media(max-width:600px){.mgp{height:auto;width:78vw;max-height:none}.mgdots{max-width:none;gap:0}.mgdots button{width:20px}.mgdots button.on::after{width:16px}.mgt{flex:1;min-width:0}.mgc{margin-left:0}.mgbar{gap:10px}}
+
+
+/* walking chibi */
+.chibi{position:fixed;left:0;bottom:8px;z-index:60;width:clamp(68px,6.6vw,96px);pointer-events:none;opacity:0;transition:opacity .5s;will-change:transform}
+.chibi.on{opacity:1}html.lock .chibi{opacity:0!important}
+.chibi svg{display:block;width:100%;height:auto;overflow:visible}
+.chibi .flip{transition:transform .35s cubic-bezier(.3,1.4,.5,1);transform-origin:50% 50%}
+.chibi.left .flip{transform:scaleX(-1)}
+.chibi g{transform-box:fill-box}
+.chibi .lg{transform-origin:50% 0}
+.chibi .a2{transform-origin:80% 10%}
+.chibi .a1{transform-box:view-box;transform-origin:76px 92px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.chibi .bd{animation:cbreath 2.6s ease-in-out infinite}
+.chibi.walk .bd{animation:cbob .18s ease-in-out infinite alternate}
+.chibi.walk .lg1{animation:cstep .36s ease-in-out infinite alternate}
+.chibi.walk .lg2{animation:cstep .36s ease-in-out infinite alternate-reverse}
+.chibi.walk .a2{animation:cstep .36s ease-in-out infinite alternate-reverse}
+.chibi .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:cblink 4.5s infinite}
+.chibi[data-s=wave] .a1{transform:rotate(-150deg);animation:cwave .5s ease-in-out infinite alternate}
+.chibi .pr{opacity:0;transform:scale(.2) translateY(10px);transform-origin:50% 100%;transition:opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.chibi[data-s=laptop] .p-laptop,.chibi[data-s=book] .p-book,.chibi[data-s=brush] .p-brush,.chibi[data-s=pencil] .p-pencil,.chibi[data-s=spark] .p-spark,.chibi[data-s=cap] .p-cap,.chibi[data-s=mail] .p-mail{opacity:1;transform:none}
+.cbub{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%) scale(.6);transform-origin:50% 100%;white-space:nowrap;padding:7px 12px;border-radius:14px;background:#fff;color:#111;font:800 12px/1 Manrope,sans-serif;opacity:0;transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.cbub::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#fff}
+.chibi.talk .cbub{opacity:1;transform:translateX(-50%) scale(1)}
+@keyframes cstep{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes cbob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes cbreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes cblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes cwave{from{transform:rotate(-135deg)}to{transform:rotate(-165deg)}}
+/* brush strokes between sections */
+.band,.skills{position:relative}
+.bstroke{position:absolute;left:0;right:0;top:0;width:100%;height:clamp(54px,8vw,120px);transform:translateY(-55%);pointer-events:none;z-index:3;overflow:visible}
+.bstroke.rev{transform:translateY(-55%) scaleX(-1)}
+.about .bstroke{transform:none}.about .bstroke.rev{transform:scaleX(-1)}
+.bstroke path{fill:none;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+.bwipe{position:fixed;inset:0;z-index:250;pointer-events:none;visibility:hidden}
+.bwipe.go{visibility:visible}
+.bwipe svg{width:100%;height:100%;display:block}
+.bwipe path{fill:none;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+@media(max-width:600px){.chibi{bottom:4px}.cbub{font-size:11px;padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){.chibi .bd,.chibi .eyes,.chibi[data-s=wave] .a1{animation:none}}
+/* illustration card + gallery */
+.card.illc{background:linear-gradient(160deg,#16101d,#0a090d 65%);border-color:#3a2c48}
+.illcover{background:radial-gradient(55% 75% at 25% 70%,rgba(168,92,230,.45),transparent 70%),radial-gradient(45% 60% at 80% 20%,rgba(240,140,190,.3),transparent 70%),radial-gradient(40% 50% at 70% 90%,rgba(230,140,60,.25),transparent 70%),#110c16;perspective:1400px}
+.mglow3{background:conic-gradient(from 0deg,transparent,rgba(200,140,255,.16),transparent 30%,rgba(240,140,190,.16),transparent 60%)}
+.ifan{position:absolute;z-index:2;inset:0;display:grid;place-items:center}
+.ifan img{position:absolute;height:74%;width:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.ifan img:nth-child(1){transform:translateX(-62%) rotate(-9deg) scale(.9)}
+.ifan img:nth-child(2){transform:translateX(62%) rotate(9deg) scale(.9)}
+.ifan img:nth-child(3){z-index:2;height:84%;transform:translateY(-2%)}
+.illcover:hover .ifan img:nth-child(1){transform:translateX(-88%) rotate(-13deg) scale(.92)}
+.illcover:hover .ifan img:nth-child(2){transform:translateX(88%) rotate(13deg) scale(.92)}
+.illcover:hover .ifan img:nth-child(3){transform:translateY(-5%) scale(1.04)}
+.illi .mchips span{background:rgba(200,120,255,.12);border-color:rgba(200,120,255,.4);color:#ecd9ff}
+.illthumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.illthumbs button{padding:0;border:0;border-radius:8px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:#1a1420;outline-offset:2px}
+.illthumbs img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.illthumbs button:hover img{transform:scale(1.12)}
+.ilv{background:#0c0a10}
+.ilv .mgbar{border-color:#2a2333;color:#d6c9e4}.ilv .mgc{color:#c98bff}
+.ilrail{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(16px,3vh,32px) 0;align-items:center;scrollbar-width:none;outline:none;min-height:0}
+.ilrail::-webkit-scrollbar{display:none}
+.ilrail::before,.ilrail::after{content:"";flex:none;width:calc(50vw - 160px)}
+.ilp{flex:none;scroll-snap-align:center;height:100%;margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.4;transform:scale(.94);transition:opacity .5s,transform .5s}
+.ilp.on{opacity:1;transform:none}
+.ilp img{display:block;height:calc(100% - 52px);width:auto;max-width:86vw;object-fit:contain;border-radius:8px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.ilp figcaption{text-align:center;font:700 14px Manrope,sans-serif;color:#f1e8fa;white-space:nowrap}
+.ilp figcaption span{display:block;font:700 11px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9a8aab}
+.ilv .mgb{border-color:#3a3048}.ilv .mgb:hover{background:#a85ce6;border-color:#a85ce6}.ilv .mgb:disabled{background:transparent;border-color:#3a3048}
+.ilv .mgdots button::after{background:#43364f}.ilv .mgdots button.on::after{background:#c98bff}
+.ilv .mgmeta{background:#2a2333;border-color:#2a2333}.ilv .mgmeta div{background:#0c0a10}.ilv .mgmeta dt{color:#8f8099}
+@media(max-width:600px){.illthumbs{grid-template-columns:repeat(4,minmax(0,1fr))}.illthumbs button:nth-child(n+5){display:none}.ilrail::before,.ilrail::after{width:6vw}.ilp img{height:auto;max-height:calc(100svh - 290px);width:80vw}.ilp{height:auto}}
 /* YouTube walkthrough card */
 .ytcard{position:relative;display:block;aspect-ratio:16/9;border-radius:22px;overflow:hidden;margin:16px 0 0;isolation:isolate;border:1px solid #2a2a38;background:radial-gradient(60% 80% at 20% 30%,rgba(72,66,251,.55),transparent 70%),radial-gradient(50% 70% at 85% 80%,rgba(210,122,241,.45),transparent 70%),radial-gradient(40% 60% at 70% 15%,rgba(90,216,253,.3),transparent 70%),#0b0b12;box-shadow:0 40px 80px rgba(0,0,0,.5)}
 .ytbg{position:absolute;inset:0;z-index:0}
@@ -434,6 +506,34 @@ html.lock{overflow:hidden}
 </head>
 <body>
 <div class="cur" id="cur"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="bsg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7a2ff0"/><stop offset=".55" stop-color="#c22bd8"/><stop offset="1" stop-color="#f0388f"/></linearGradient><filter id="bristle" x="-5%" y="-40%" width="110%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.45" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter><linearGradient id="chs" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#4842fb"/><stop offset="1" stop-color="#d27af1"/></linearGradient></defs></svg><div class="chibi" id="chibi" data-s="wave" aria-hidden="true"><span class="cbub" id="cbub">Hi!</span><div class="flip"><svg viewBox="0 0 120 150">
+<ellipse cx="60" cy="145" rx="26" ry="4" fill="#000" opacity=".5"/>
+<g class="lg lg2"><rect x="61" y="110" width="10" height="26" rx="4" fill="#1d1b24"/><path d="M58 134h14a5 5 0 0 1 5 5v2H58a4 4 0 0 1-4-4 3 3 0 0 1 4-3z" fill="#d9d4e4"/></g>
+<g class="lg lg1"><rect x="49" y="110" width="10" height="26" rx="4" fill="#26232e"/><path d="M46 134h14a5 5 0 0 1 5 5v2H46a4 4 0 0 1-4-4 3 3 0 0 1 4-3z" fill="#f1edf7"/></g>
+<g class="bd">
+<g class="a2"><path d="M45 93q-8 10-6 21" stroke="#141217" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="39" cy="116" r="4.6" fill="#b47a52"/></g>
+<path d="M42 90q18-9 36 0l4 25q-22 6-44 0z" fill="#141217"/><path d="M44 96q16-6 32 0" stroke="url(#chs)" stroke-width="1.5" fill="none" opacity=".55"/>
+<rect x="55" y="78" width="10" height="10" rx="3" fill="#a56d47"/><path d="M52 86l8 10 8-10" fill="none" stroke="#3a3542" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="31" cy="58" r="5" fill="#a56d47"/><circle cx="89" cy="58" r="5" fill="#a56d47"/>
+<circle cx="60" cy="54" r="29" fill="#b47a52"/>
+<path d="M35 60q2 23 25 26q23-3 25-26q-5 9-11 9q-7-5-14-4q-7-1-14 4q-6 0-11-9z" fill="#1b1517"/>
+<path d="M54 71q6 4.5 12 0" stroke="#e9c2a4" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M29 60q-5-31 22-38q19-6 33 6q12 10 7 32q-3-6-6-9q-1-13-14-17q-11 6-26 4q-9 6-10 21q-3 2-6 1z" fill="#121015"/>
+<path d="M31 48q-8 14-1 26q5-7 6-16z" fill="#121015"/><path d="M89 48q8 14 1 26q-5-7-6-16z" fill="#121015"/>
+<path d="M44 28q14-8 30-1" stroke="#6c4fa3" stroke-width="2.6" fill="none" opacity=".75" stroke-linecap="round"/>
+<path d="M43 49q6-3.5 12-.5M65 48.5q6-3 12 .5" stroke="#121015" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+<g class="eyes"><ellipse cx="50" cy="57" rx="4" ry="5" fill="#3a2316"/><ellipse cx="70" cy="57" rx="4" ry="5" fill="#3a2316"/><circle cx="51.5" cy="55" r="1.4" fill="#fff"/><circle cx="71.5" cy="55" r="1.4" fill="#fff"/></g>
+<g class="pr p-cap"><path d="M33 30L60 19l27 11-27 11z" fill="#17141d" stroke="url(#chs)" stroke-width="1.5"/><path d="M45 35v6q15 6 30 0v-6" fill="#17141d"/><path d="M60 30l20 4v12" stroke="#f3c24b" stroke-width="1.6" fill="none"/><circle cx="80" cy="47" r="2.4" fill="#f3c24b"/></g>
+<g class="pr p-laptop"><rect x="64" y="94" width="36" height="23" rx="2.5" fill="#2a2a35"/><rect x="66.5" y="96.5" width="31" height="17" rx="1" fill="url(#chs)"/><path d="M72 102h12M72 106h18M72 110h9" stroke="#fff" stroke-width="1.6" opacity=".8" stroke-linecap="round"/><rect x="60" y="117" width="44" height="3.5" rx="1.7" fill="#a3a8b5"/></g>
+<g class="pr p-book"><path d="M64 100q10-5 18 1q8-6 18-1v19q-10-5-18 1q-8-6-18-1z" fill="#e0603a"/><path d="M66 101q8-3 15 2v15q-7-5-15-2zM98 101q-8-3-15 2v15q7-5 15-2z" fill="#f6ecdf"/><path d="M68 106h10M68 110h9M86 106h10M86 110h8" stroke="#c9b8a4" stroke-width="1.2"/></g>
+<g class="pr p-brush"><path d="M82 120L100 92" stroke="#c48a52" stroke-width="4" stroke-linecap="round"/><path d="M98 95l5-7" stroke="#b8bec9" stroke-width="5"/><path d="M101.5 89.5q4-8 9-10q-1 6-6 12z" fill="#c98bff"/><circle cx="108" cy="96" r="2" fill="#f0388f"/><circle cx="104" cy="102" r="1.4" fill="#7a2ff0"/></g>
+<g class="pr p-pencil"><path d="M82 120L101 92" stroke="#f3c24b" stroke-width="5.5" stroke-linecap="butt"/><path d="M80.6 122l-2 5 4.6-3.4z" fill="#2a2420"/><path d="M82.2 119.6l-1.6 2.4 2.6 1.6 1.4-2.2z" fill="#e8c9a0"/><path d="M101 92l1.8-2.6" stroke="#f08aa8" stroke-width="5.5"/></g>
+<g class="pr p-spark"><path d="M92 86l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#fff"/><path d="M104 80l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#f0388f"/><circle cx="84" cy="84" r="2" fill="#c98bff"/></g>
+<g class="pr p-mail"><rect x="68" y="98" width="32" height="21" rx="3" fill="#fff"/><path d="M69 100l15 11 15-11" stroke="#c22bd8" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M96 92q-3-4-6 0q-3 4 6 8q9-4 6-8q-3-4-6 0z" fill="#f0388f"/></g>
+<g class="a1"><path d="M75 93q8 10 7 20" stroke="#141217" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="82" cy="115" r="4.6" fill="#b47a52"/></g>
+</g></svg></div></div>
+<div class="bwipe" id="bwipe" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><g filter="url(#bristle)"><path pathLength="1" d="M-12 8 C 25 4, 70 13, 112 7" stroke="url(#bsg)" stroke-width="27"/><path pathLength="1" d="M-12 28 C 25 24, 70 33, 112 27" stroke="url(#bsg)" stroke-width="27"/><path pathLength="1" d="M-12 48 C 25 44, 70 53, 112 47" stroke="url(#bsg)" stroke-width="27"/><path pathLength="1" d="M-12 68 C 25 64, 70 73, 112 67" stroke="url(#bsg)" stroke-width="27"/><path pathLength="1" d="M-12 88 C 25 84, 70 93, 112 87" stroke="url(#bsg)" stroke-width="27"/><path pathLength="1" d="M-12 100 C 25 96, 70 105, 112 99" stroke="url(#bsg)" stroke-width="27"/></g></svg></div>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
 
 <header class="hero" id="top">
@@ -458,7 +558,7 @@ html.lock{overflow:hidden}
   <div class="mrow" id="m2"></div>
 </section>
 
-<section class="band about" id="about">
+<section class="band about" id="about"><svg class="bstroke" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#bristle)"><path pathLength="1" d="M30 64 C 260 40, 520 88, 780 60 S 1100 46, 1170 62" stroke="url(#bsg)" stroke-width="44" opacity=".92"/><path pathLength="1" d="M60 44 C 300 26, 560 70, 820 42 S 1080 34, 1140 44" stroke="url(#bsg)" stroke-width="7" opacity=".55"/><path pathLength="1" d="M50 86 C 320 70, 560 104, 840 80 S 1060 74, 1150 84" stroke="url(#bsg)" stroke-width="5" opacity=".5"/></g></svg>
   <div class="float f1" data-p="-.25"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd8ff"/><stop offset=".45" stop-color="#2f6bff"/><stop offset="1" stop-color="#0a2a9e"/></linearGradient></defs><path d="M78 14a48 48 0 1 0 26 74A40 40 0 0 1 78 14z" fill="url(#moon)" stroke="#d9f1ff" stroke-width="3"/><path d="M40 30a36 36 0 0 0-6 30" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" fill="none"/></svg></div>
   <div class="float f2" data-p=".2"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="cube" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4b8ff"/><stop offset="1" stop-color="#6a1fbf"/></linearGradient></defs><polygon points="60,10 104,34 60,58 16,34" fill="#c58cff" opacity=".9"/><polygon points="16,34 60,58 60,110 16,86" fill="url(#cube)"/><polygon points="104,34 60,58 60,110 104,86" fill="#4b158f"/><path d="M60 58v52M16 34l44 24 44-24" stroke="#f1dcff" stroke-width="2" fill="none" opacity=".7"/></svg></div>
   <div class="float f3" data-p=".3"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="smile" x1="0" x2="1"><stop offset="0" stop-color="#f0388f"/><stop offset="1" stop-color="#7a2ff0"/></linearGradient></defs><circle cx="60" cy="60" r="44" fill="none" stroke="url(#smile)" stroke-width="12"/><circle cx="45" cy="50" r="6" fill="#e4a0ff"/><circle cx="75" cy="50" r="6" fill="#e4a0ff"/><path d="M40 70q20 20 40 0" stroke="#e4a0ff" stroke-width="8" stroke-linecap="round" fill="none"/></svg></div>
@@ -473,7 +573,7 @@ html.lock{overflow:hidden}
   </div>
 </section>
 
-<section class="skills" id="skills">
+<section class="skills" id="skills"><svg class="bstroke rev" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#bristle)"><path pathLength="1" d="M30 64 C 260 40, 520 88, 780 60 S 1100 46, 1170 62" stroke="url(#bsg)" stroke-width="44" opacity=".92"/><path pathLength="1" d="M60 44 C 300 26, 560 70, 820 42 S 1080 34, 1140 44" stroke="url(#bsg)" stroke-width="7" opacity=".55"/><path pathLength="1" d="M50 86 C 320 70, 560 104, 840 80 S 1060 74, 1150 84" stroke="url(#bsg)" stroke-width="5" opacity=".5"/></g></svg>
   <div class="white">
     <h2 class="disp rv">Skills</h2>
     <ul class="svc" id="svc"></ul>
@@ -490,7 +590,7 @@ html.lock{overflow:hidden}
   </div>
 </section>
 
-<section class="band projects" id="projects">
+<section class="band projects" id="projects"><svg class="bstroke" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#bristle)"><path pathLength="1" d="M30 64 C 260 40, 520 88, 780 60 S 1100 46, 1170 62" stroke="url(#bsg)" stroke-width="44" opacity=".92"/><path pathLength="1" d="M60 44 C 300 26, 560 70, 820 42 S 1080 34, 1140 44" stroke="url(#bsg)" stroke-width="7" opacity=".55"/><path pathLength="1" d="M50 86 C 320 70, 560 104, 840 80 S 1060 74, 1150 84" stroke="url(#bsg)" stroke-width="5" opacity=".5"/></g></svg>
   <h2 class="disp silver rv">Projects</h2>
   <div class="stack" id="stack"></div>
   
@@ -498,10 +598,10 @@ html.lock{overflow:hidden}
 
 
 <div class="cs" id="cs" role="dialog" aria-modal="true" aria-labelledby="csTitle" aria-hidden="true">
-  <div class="csbar"><img src="morfy-symbol.webp" alt="" width="40" height="25"><span class="cst"><span class="hm">Case study · </span>Morfy.design</span><button class="csx mag" id="csClose" type="button" aria-label="Close case study">Close ✕</button></div>
+  <div class="csbar"><img data-src="morfy-symbol.webp" alt="" width="40" height="25"><span class="cst"><span class="hm">Case study · </span>Morfy.design</span><button class="csx mag" id="csClose" type="button" aria-label="Close case study">Close ✕</button></div>
   <header class="cshero">
     <div class="csglow" aria-hidden="true"></div>
-    <img class="cssym" src="morfy-symbol.webp" alt="Morfy symbol" width="786" height="489">
+    <img class="cssym" data-src="morfy-symbol.webp" alt="Morfy symbol" width="786" height="489">
     <p class="cskick">Flagship project · 01</p>
     <h2 class="disp silver" id="csTitle">Morfy</h2>
     <p class="cslede">A creative design-resource platform for designers, UI/UX professionals, developers and creators — 100M+ icons, 3D icons, motion graphics, UI components, fonts and illustrations, all in one place.</p>
@@ -568,18 +668,18 @@ html.lock{overflow:hidden}
       <section class="css" id="cs-visual"><span class="csn">07</span><h3>Visual design direction</h3>
         <p>The identity is built around a glossy, iridescent ribbon mark and a bold, confident wordmark. Its colour palette — taken directly from the logo — moves from electric blue through violet to soft pink.</p>
         <div class="swatches"><div><i style="background:#4842fb"></i><b>Electric blue</b><span>#4842FB</span></div><div><i style="background:#2a94fc"></i><b>Azure</b><span>#2A94FC</span></div><div><i style="background:#5ad8fd"></i><b>Cyan</b><span>#5AD8FD</span></div><div><i style="background:#896bfb"></i><b>Violet</b><span>#896BFB</span></div><div><i style="background:#d27af1"></i><b>Orchid</b><span>#D27AF1</span></div><div><i style="background:#fba5b4"></i><b>Blush</b><span>#FBA5B4</span></div></div>
-        <div class="logostage"><img src="morfy-logo.webp" alt="Morfy logo on dark" width="976" height="245"></div></section>
+        <div class="logostage"><img data-src="morfy-logo.webp" alt="Morfy logo on dark" width="976" height="245"></div></section>
       <section class="css" id="cs-motion"><span class="csn">08</span><h3>Motion graphics &amp; 3D icon experience</h3>
         <p>Motion and 3D are part of what Morfy offers, so they’re also part of how it presents itself. I created 3D animated icons and motion concepts that make assets feel tactile and alive.</p>
-        <div class="spin3d" aria-hidden="true"><img src="morfy-symbol.webp" alt="" width="786" height="489"><span></span></div>
+        <div class="spin3d" aria-hidden="true"><img data-src="morfy-symbol.webp" alt="" width="786" height="489"><span></span></div>
         <p>On the platform, animated icons can be customised — the motion, line weight, shape and even the words — and exported as Lottie, MP4, GIF or SVG.</p>
         <div class="facts2"><div><b>972</b><span>animated icons</span></div><div><b>24</b><span>categories</span></div><div><b>14</b><span>motion styles</span></div><div><b>4</b><span>formats: Lottie, MP4, GIF, SVG</span></div></div>
         <div class="gal" data-gal="motion"></div>
         <h4 class="rh">Promo videos</h4>
         <div class="reels">
-          <figure class="reel"><div class="phone"><video src="morfy-promo-1.mp4" poster="morfy-promo-1.webp" muted loop playsinline preload="metadata" aria-label="Morfy motion graphics promo video"></video><button class="snd" type="button" aria-label="Turn sound on" aria-pressed="false"><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
+          <figure class="reel"><div class="phone"><video data-src="morfy-promo-1.mp4" poster="morfy-promo-1.webp" muted loop playsinline preload="metadata" aria-label="Morfy motion graphics promo video"></video><button class="snd" type="button" aria-label="Turn sound on" aria-pressed="false"><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
             <figcaption><b>Motion graphics promo</b> — find a marketing tag, select it, set an animation and download it as JPG, PNG, SVG, GIF, MP4, HTML or Lottie.</figcaption></figure>
-          <figure class="reel"><div class="phone"><video src="morfy-promo-2.mp4" poster="morfy-promo-2.webp" muted loop playsinline preload="metadata" aria-label="Morfy UI components promo video"></video><button class="snd" type="button" aria-label="Turn sound on" aria-pressed="false"><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
+          <figure class="reel"><div class="phone"><video data-src="morfy-promo-2.mp4" poster="morfy-promo-2.webp" muted loop playsinline preload="metadata" aria-label="Morfy UI components promo video"></video><button class="snd" type="button" aria-label="Turn sound on" aria-pressed="false"><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
             <figcaption><b>UI components promo</b> — CTAs, toggles, navigation and dashboard components from Morfy’s UI library, in motion.</figcaption></figure>
         </div></section>
       <section class="css" id="cs-final"><span class="csn">09</span><h3>Final product showcase</h3>
@@ -588,7 +688,7 @@ html.lock{overflow:hidden}
         <div class="gal" data-gal="final"></div>
         <h4 class="rh">Official walkthrough</h4>
         <a class="ytcard thumb" id="ytCard" href="https://youtu.be/kDxv52Ak4N8" target="_blank" rel="noopener" aria-label="Watch “What is Morfy.design?” on YouTube (opens in a new tab)">
-          <span class="ytbg"><img src="morfy-yt-cover.webp" alt="Video cover: Introducing — What is Morfy.design? Every design asset. One search away." width="1280" height="720"></span>
+          <span class="ytbg"><img data-src="morfy-yt-cover.webp" alt="Video cover: Introducing — What is Morfy.design? Every design asset. One search away." width="1280" height="720"></span>
           <span class="ytplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
         </a>
         <p class="yttitle"><small>Morfy.Design · YouTube</small><b>Best Place to Find Icons, 3D Assets, Fonts &amp; UI Components? Morfy.design Walkthrough</b></p>
@@ -607,7 +707,13 @@ html.lock{overflow:hidden}
   <div class="mgnav"><button class="mgb" id="mgPrev" type="button" aria-label="Previous page">←</button><div class="mgdots" id="mgDots"></div><button class="mgb" id="mgNext" type="button" aria-label="Next page">→</button></div>
   <dl class="mgmeta"><div><dt>Project</dt><dd>Editorial magazine</dd></div><div><dt>Design</dt><dd>Layout, grid, typography &amp; visual direction</dd></div><div><dt>Tool</dt><dd>Adobe InDesign</dd></div><div><dt>Format</dt><dd>A4 · 10 pages</dd></div></dl>
 </div>
-<section class="band edu" id="education">
+<div class="mg ilv" id="ilv" role="dialog" aria-modal="true" aria-label="Illustration gallery" aria-hidden="true">
+  <div class="mgbar"><span class="mgt">Illustration<span class="hm"> · Digital character art</span></span><span class="mgc" id="ilCount">1 / 7</span><button class="csx mag" id="ilClose" type="button" aria-label="Close gallery">Close ✕</button></div>
+  <div class="ilrail" id="ilRail" tabindex="0" aria-label="Artworks — use the arrow keys or swipe"></div>
+  <div class="mgnav"><button class="mgb" id="ilPrev" type="button" aria-label="Previous artwork">←</button><div class="mgdots" id="ilDots"></div><button class="mgb" id="ilNext" type="button" aria-label="Next artwork">→</button></div>
+  <dl class="mgmeta"><div><dt>Project</dt><dd>Digital illustration</dd></div><div><dt>Focus</dt><dd>Character design &amp; rendering</dd></div><div><dt>Styles</dt><dd>Semi-realistic · Portrait · Chibi</dd></div><div><dt>Pieces</dt><dd>7 artworks</dd></div></dl>
+</div>
+<section class="band edu" id="education"><svg class="bstroke rev" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#bristle)"><path pathLength="1" d="M30 64 C 260 40, 520 88, 780 60 S 1100 46, 1170 62" stroke="url(#bsg)" stroke-width="44" opacity=".92"/><path pathLength="1" d="M60 44 C 300 26, 560 70, 820 42 S 1080 34, 1140 44" stroke="url(#bsg)" stroke-width="7" opacity=".55"/><path pathLength="1" d="M50 86 C 320 70, 560 104, 840 80 S 1060 74, 1150 84" stroke="url(#bsg)" stroke-width="5" opacity=".5"/></g></svg>
   <div class="wrap">
     <h2 class="disp silver rv">Education</h2>
     <div class="eduCard rv">
@@ -618,7 +724,7 @@ html.lock{overflow:hidden}
   </div>
 </section>
 
-<section class="band contact" id="contact">
+<section class="band contact" id="contact"><svg class="bstroke" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#bristle)"><path pathLength="1" d="M30 64 C 260 40, 520 88, 780 60 S 1100 46, 1170 62" stroke="url(#bsg)" stroke-width="44" opacity=".92"/><path pathLength="1" d="M60 44 C 300 26, 560 70, 820 42 S 1080 34, 1140 44" stroke="url(#bsg)" stroke-width="7" opacity=".55"/><path pathLength="1" d="M50 86 C 320 70, 560 104, 840 80 S 1060 74, 1150 84" stroke="url(#bsg)" stroke-width="5" opacity=".5"/></g></svg>
   <div class="cbox">
     <div>
       <h2 class="disp silver rv">Let’s work together</h2>
@@ -630,7 +736,7 @@ html.lock{overflow:hidden}
     </div>
     <div class="rv">
       <div class="cvis">
-        <div class="me" id="me"><span class="ring"></span><img src="ayush-3d.webp" alt="" aria-hidden="true"></div>
+        <div class="me" id="me"><span class="ring"></span><img alt="" aria-hidden="true" id="meImg"></div>
         <div class="bubble">Hi! Let’s talk design.</div>
         <div class="avail"><i></i>Open to internships</div>
       </div>
@@ -647,6 +753,7 @@ html.lock{overflow:hidden}
 <footer><span>© 2026 Ayush Kumar</span><span>UI/UX Design Student · Jaipur, India</span></footer>
 
 <script>
+const IMG={'ill-01.webp':'ill-01.webp','ill-02.webp':'ill-02.webp','ill-03.webp':'ill-03.webp','ill-04.webp':'ill-04.webp','ill-05.webp':'ill-05.webp','ill-06.webp':'ill-06.webp','ill-07.webp':'ill-07.webp','morfy-logo.webp':'morfy-logo.webp','morfy-symbol.webp':'morfy-symbol.webp','morfy-home.webp':'morfy-home.webp','morfy-icons.webp':'morfy-icons.webp','morfy-motion.webp':'morfy-motion.webp','morfy-faq.webp':'morfy-faq.webp','mag-01.webp':'mag-01.webp','mag-02.webp':'mag-02.webp','mag-03.webp':'mag-03.webp','mag-04.webp':'mag-04.webp','mag-05.webp':'mag-05.webp','mag-06.webp':'mag-06.webp','mag-07.webp':'mag-07.webp','mag-08.webp':'mag-08.webp','mag-09.webp':'mag-09.webp','mag-10.webp':'mag-10.webp','morfy-promo-1.mp4':'morfy-promo-1.mp4','morfy-promo-2.mp4':'morfy-promo-2.mp4','morfy-yt-cover.webp':'morfy-yt-cover.webp','morfy-promo-1.webp':'morfy-promo-1.webp','morfy-promo-2.webp':'morfy-promo-2.webp','poster-steel.webp':'poster-steel.webp','poster-equality.webp':'poster-equality.webp','poster-hyphen.webp':'poster-hyphen.webp','poster-cherry.webp':'poster-cherry.webp','poster-spider.webp':'poster-spider.webp'};
 {
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -715,7 +822,7 @@ const morfyCard=`<article class="card flag" style="--k:0">
   <div class="chead"><div class="ctitle"><span class="n disp silver">01</span><div><small>Founding Product Designer</small><h3>Morfy.design</h3></div></div>
   <div class="cact"><button class="pillbtn mag" type="button" data-open="morfy">View case study</button><a class="ghost mag" href="https://morfy.design" target="_blank" rel="noopener">Visit ↗</a></div></div>
   <div class="fbody">
-    <button class="mcover" type="button" data-open="morfy" aria-label="Open the Morfy.design case study"><span class="mglow"></span><span class="mshot"><i></i><img src="morfy-home.webp" alt="Morfy.design homepage" width="1600" height="904"></span><img class="mlogo" src="morfy-logo.webp" alt="Morfy logo" width="976" height="245"><span class="msweep"></span></button>
+    <button class="mcover" type="button" data-open="morfy" aria-label="Open the Morfy.design case study"><span class="mglow"></span><span class="mshot"><i></i><img data-src="morfy-home.webp" alt="Morfy.design homepage" width="1600" height="904"></span><img class="mlogo" data-src="morfy-logo.webp" alt="Morfy logo" width="976" height="245"><span class="msweep"></span></button>
     <div class="minfo">
       <div><small>Project type</small><p>Product Design · UI/UX · Design Platform</p></div>
       <div><small>Collaboration</small><p>Worked with the Morfy.design team</p></div>
@@ -724,14 +831,14 @@ const morfyCard=`<article class="card flag" style="--k:0">
   </div>
   <p class="cdesc">A creative design-resource platform with <b>100M+ icons</b>, 3D icons, motion graphics, UI components, fonts and illustrations — all in one searchable place. I helped shape the product as its <b>Founding Product Designer</b>.</p>
 </article>`;
-const beCard=`<article class="card" style="--k:2"><div class="chead"><div class="ctitle"><span class="n disp silver">03</span><div><small>Portfolio</small><h3>More of my work on Behance</h3></div></div><a class="ghost mag" href="https://behance.net/ayushkumarverma2" target="_blank" rel="noopener">View Behance ↗</a></div><div class="cbody"><div class="panel small">${shape('stack',P[3][0],P[3][1],'p1')}</div><div class="panel"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pgb" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7a2ff0"/><stop offset=".6" stop-color="#c22bd8"/><stop offset="1" stop-color="#f0388f"/></linearGradient></defs><rect width="400" height="300" fill="url(#pgb)"/><text x="200" y="196" text-anchor="middle" font-family="Archivo Black,Impact,sans-serif" font-size="150" fill="#fff" letter-spacing="-6">Bē</text></svg></div></div><p class="cdesc">My design explorations, studies and new projects are collected on Behance as I build them.</p></article>`;
+const beCard=`<article class="card" style="--k:3"><div class="chead"><div class="ctitle"><span class="n disp silver">04</span><div><small>Portfolio</small><h3>More of my work on Behance</h3></div></div><a class="ghost mag" href="https://behance.net/ayushkumarverma2" target="_blank" rel="noopener">View Behance ↗</a></div><div class="cbody"><div class="panel small">${shape('stack',P[3][0],P[3][1],'p1')}</div><div class="panel"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pgb" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7a2ff0"/><stop offset=".6" stop-color="#c22bd8"/><stop offset="1" stop-color="#f0388f"/></linearGradient></defs><rect width="400" height="300" fill="url(#pgb)"/><text x="200" y="196" text-anchor="middle" font-family="Archivo Black,Impact,sans-serif" font-size="150" fill="#fff" letter-spacing="-6">Bē</text></svg></div></div><p class="cdesc">My design explorations, studies and new projects are collected on Behance as I build them.</p></article>`;
 const magCard=`<article class="card magc" style="--k:1">
   <div class="chead"><div class="ctitle"><span class="n disp silver">02</span><div><small>Magazine design</small><h3>The Visual Edit</h3></div></div>
   <div class="cact"><button class="pillbtn mag" type="button" data-mag="0">View magazine</button></div></div>
   <div class="fbody">
     <button class="mcover magcover" type="button" data-mag="0" aria-label="Open The Visual Edit magazine"><span class="mglow mglow2"></span>
-      <span class="mstage"><img src="mag-04.webp" alt="" width="860" height="1215"><img src="mag-05.webp" alt="" width="860" height="1215"></span>
-      <img class="mcv" src="mag-01.webp" alt="The Visual Edit — cover" width="860" height="1215">
+      <span class="mstage"><img data-src="mag-04.webp" alt="" width="860" height="1215"><img data-src="mag-05.webp" alt="" width="860" height="1215"></span>
+      <img class="mcv" data-src="mag-01.webp" alt="The Visual Edit — cover" width="860" height="1215">
       <span class="masthead"><small>The</small>Visual <em>Edit</em></span><span class="msweep"></span></button>
     <div class="minfo magi">
       <div><small>Project type</small><p>Editorial · Magazine Design</p></div>
@@ -741,17 +848,32 @@ const magCard=`<article class="card magc" style="--k:1">
   </div>
   <p class="cdesc"><b>The Visual Edit</b> is a 10-page editorial magazine I designed, exploring design, culture and creativity. It pairs classic serif headlines with burnt-orange accents, a warm paper texture and collage-style imagery, held together by a consistent grid from the cover to the closing page.</p>
 </article>`;
-$('#stack').innerHTML=morfyCard+magCard+beCard;
+const ILL=[['The Raven Oracle','Semi-realistic character design'],['Violet','Character portrait'],['Winter Belle','Festive character illustration'],['Caught!','Chibi fan art'],['Holly','Festive chibi'],['Pumpkin Witch','Halloween chibi'],['Pocket Wizard','Chibi fan art']];
+const illCard=`<article class="card illc" style="--k:2">
+  <div class="chead"><div class="ctitle"><span class="n disp silver">03</span><div><small>Digital illustration</small><h3>Illustration work</h3></div></div>
+  <div class="cact"><button class="pillbtn mag" type="button" data-ill="0">View gallery</button></div></div>
+  <div class="fbody">
+    <button class="mcover illcover" type="button" data-ill="0" aria-label="Open the illustration gallery"><span class="mglow mglow3"></span>
+      <span class="ifan"><img data-src="ill-02.webp" alt="" width="1237" height="1400"><img data-src="ill-06.webp" alt="" width="708" height="606"><img data-src="ill-01.webp" alt="" width="1038" height="1400"></span><span class="msweep"></span></button>
+    <div class="minfo illi">
+      <div><small>Project type</small><p>Digital Illustration · Character Art</p></div>
+      <div><small>Styles</small><div class="mchips">${['Character design','Semi-realistic','Portrait','Chibi','Fan art','Seasonal themes'].map(o=>`<span>${o}</span>`).join('')}</div></div>
+      <div><small>The collection</small><div class="illthumbs">${ILL.map((t,i)=>`<button type="button" data-ill="${i}" aria-label="Open ${t[0]}"><img data-src="ill-${String(i+1).padStart(2,'0')}.webp" alt="" loading="lazy"></button>`).join('')}</div></div>
+    </div>
+  </div>
+  <p class="cdesc">A collection of <b>digital character illustrations</b> — from a semi-realistic, fully rendered character design to glossy portraits and playful chibi pieces. Each one explores costume, lighting and mood, with seasonal themes like winter festivities and Halloween.</p>
+</article>`;
+$('#stack').innerHTML=morfyCard+magCard+illCard+beCard;
 
 
 /* Morfy case study */
 const cs=$('#cs'),csNav=$('#csNav'),secs=$$('#cs .css');
 /* add real screenshots / videos here as they arrive: {src:'file.webp',cap:'Caption'} */
 const MEDIA={
- ui:[{src:'morfy-home.webp',cap:'Homepage — “Every design asset. One search away.” A single search across icons, motion, 3D, landmarks, fonts and decks.'},
-     {src:'morfy-icons.webp',cap:'Icon library — switch between icon sets, browse by category, and set style, weight and colour before exporting.'}],
- motion:[{src:'morfy-motion.webp',cap:'Morfy Motion — a live reel with a layer-by-layer timeline that shows how each animated icon is built.'}],
- final:[{src:'morfy-faq.webp',cap:'FAQ and footer — clear answers on free assets, Premium, Lottie files, colours and fonts.'}]};
+ ui:[{src:IMG['morfy-home.webp'],cap:'Homepage — “Every design asset. One search away.” A single search across icons, motion, 3D, landmarks, fonts and decks.'},
+     {src:IMG['morfy-icons.webp'],cap:'Icon library — switch between icon sets, browse by category, and set style, weight and colour before exporting.'}],
+ motion:[{src:IMG['morfy-motion.webp'],cap:'Morfy Motion — a live reel with a layer-by-layer timeline that shows how each animated icon is built.'}],
+ final:[{src:IMG['morfy-faq.webp'],cap:'FAQ and footer — clear answers on free assets, Premium, Lottie files, colours and fonts.'}]};
 $$('#cs .gal').forEach(g=>{const list=MEDIA[g.dataset.gal]||[];g.innerHTML=list.map(m=>`<figure>${/\.(mp4|webm)$/i.test(m.src)?`<video src="${m.src}" autoplay muted loop playsinline></video>`:`<img src="${m.src}" alt="" loading="lazy">`}${m.cap?`<figcaption>${m.cap}</figcaption>`:''}</figure>`).join('')});
 csNav.innerHTML=secs.map(s=>`<a href="#${s.id}" data-go="${s.id}"><b>${s.querySelector('.csn').textContent}</b>${s.querySelector('h3').textContent.replace(/ —.*/,'')}</a>`).join('');
 secs.forEach(s=>s.classList.add('rv2'));
@@ -775,7 +897,7 @@ $$('#cs .snd').forEach(b=>b.addEventListener('click',()=>{const v=b.parentElemen
   if(on){v.muted=false;v.play().catch(()=>{});b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Turn sound off')}}));
 new MutationObserver(()=>{if(!cs.classList.contains('open'))reelVids.forEach(v=>{v.pause();v.muted=true;v.parentElement.querySelector('.snd').setAttribute('aria-pressed','false')})}).observe(cs,{attributes:true,attributeFilter:['class']});
 /* magazine viewer: 3D flip book */
-const MAG=Array.from({length:10},(_,i)=>`mag-${String(i+1).padStart(2,'0')}.webp`);
+const MAG=Array.from({length:10},(_,i)=>IMG[`mag-${String(i+1).padStart(2,'0')}.webp`]);
 const MAGT=['Cover','Contents','Editor’s Note','Design in Motion','Dynamic Tomorrow','Future Aesthetics','Designing What’s Next','The Travel Edit','Creative Perspectives','The Final Edit'];
 const mg=$('#mg'),book=$('#fbook'),clip=$('#fbClip'),stage=$('#fbStage'),dots=$('#mgDots');
 let fbMode=null,leaves=[],N=0,F=0,curPage=0,turned=false;
@@ -829,6 +951,62 @@ addEventListener('keydown',e=>{if(!mg.classList.contains('open'))return;if(e.key
 addEventListener('hashchange',()=>{if(location.hash==='#magazine')openMG(0,false);else closeMG()});
 if(location.hash==='#magazine')openMG(0,false);
 let fbr;addEventListener('resize',()=>{if(!mg.classList.contains('open'))return;cancelAnimationFrame(fbr);fbr=requestAnimationFrame(()=>{const p=curPage,ch=fbBuild();fbLayout();fbSet(ch?pageToF(p):F,false)})});
+/* illustration gallery */
+const ilv=$('#ilv'),ilRail=$('#ilRail'),ilDots=$('#ilDots');let ilCur=0;
+ilRail.innerHTML=ILL.map((t,i)=>`<figure class="ilp" data-i="${i}"><img src="${IMG['ill-'+String(i+1).padStart(2,'0')+'.webp']}" alt="${t[0]} — ${t[1]}" loading="lazy" draggable="false"><figcaption>${t[0]}<span>${t[1]}</span></figcaption></figure>`).join('');
+ilDots.innerHTML=ILL.map((t,i)=>`<button type="button" data-g="${i}" aria-label="${i+1} — ${t[0]}"></button>`).join('');
+const ilFigs=$$('#ilRail .ilp');
+function ilMark(i){ilCur=i;ilFigs.forEach((f,k)=>f.classList.toggle('on',k===i));$$('#ilDots button').forEach((d,k)=>d.classList.toggle('on',k===i));$('#ilCount').textContent=`${i+1} / ${ILL.length}`;$('#ilPrev').disabled=i===0;$('#ilNext').disabled=i===ILL.length-1}
+function ilGo(i,smooth=true){i=Math.max(0,Math.min(ILL.length-1,i));const f=ilFigs[i];ilRail.scrollTo({left:f.offsetLeft-(ilRail.clientWidth-f.offsetWidth)/2,behavior:smooth&&!RM?'smooth':'auto'});ilMark(i)}
+let ilT;ilRail.addEventListener('scroll',()=>{clearTimeout(ilT);ilT=setTimeout(()=>{const c=ilRail.scrollLeft+ilRail.clientWidth/2;let b=0,bd=1e9;ilFigs.forEach((f,k)=>{const d=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(d<bd){bd=d;b=k}});ilMark(b)},80)},{passive:true});
+ilRail.addEventListener('click',e=>{const f=e.target.closest('.ilp');if(f&&+f.dataset.i!==ilCur)ilGo(+f.dataset.i)});
+$('#ilPrev').addEventListener('click',()=>ilGo(ilCur-1));$('#ilNext').addEventListener('click',()=>ilGo(ilCur+1));
+ilDots.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)ilGo(+b.dataset.g)});
+function openIL(i,push){lastFocus=document.activeElement;ilv.classList.add('open');ilv.setAttribute('aria-hidden','false');document.documentElement.classList.add('lock');
+  requestAnimationFrame(()=>{ilGo(i||0,false);$('#ilClose').focus({preventScroll:true})});
+  if(push&&location.hash!=='#illustration')location.hash='illustration'}
+function closeIL(){if(!ilv.classList.contains('open'))return;ilv.classList.remove('open');ilv.setAttribute('aria-hidden','true');if(!cs.classList.contains('open')&&!mg.classList.contains('open'))document.documentElement.classList.remove('lock');if(location.hash==='#illustration')location.hash='projects';if(lastFocus)lastFocus.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-ill]');if(o){e.preventDefault();openIL(+o.dataset.ill,true)}});
+$('#ilClose').addEventListener('click',closeIL);
+addEventListener('keydown',e=>{if(!ilv.classList.contains('open'))return;if(e.key==='Escape')closeIL();else if(e.key==='ArrowRight'){e.preventDefault();ilGo(ilCur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();ilGo(ilCur-1)}});
+addEventListener('hashchange',()=>{if(location.hash==='#illustration')openIL(0,false);else closeIL()});
+addEventListener('resize',()=>{if(ilv.classList.contains('open'))ilGo(ilCur,false)});
+if(location.hash==='#illustration')openIL(0,false);
+$$('[data-src]').forEach(i=>i.src=IMG[i.dataset.src]);
+
+/* walking chibi + brush strokes */
+(()=>{const ch=$('#chibi'),bub=$('#cbub'),hero=$('.hero'),strokes=$$('.bstroke');
+const SAY={wave:'Hi, I’m Ayush! 👋',pencil:'My skills ✏️',laptop:'Designing Morfy 💻',book:'Read my magazine 📖',brush:'I draw too! 🎨',spark:'More on Behance ✨',cap:'B.Des student 🎓',mail:'Let’s talk! 💌'};
+const CARD=['laptop','book','brush','spark'];
+let cx=-200,tx=0,lastS='',talkT,dir=1,first=true;
+const clamp=v=>Math.min(1,Math.max(0,v));
+function state(){const mid=innerHeight*.6;let s='wave';
+  if($('#skills').getBoundingClientRect().top<mid)s='pencil';
+  if($('#projects').getBoundingClientRect().top<mid){s='laptop';$$('#stack .card').forEach((c,i)=>{if(c.getBoundingClientRect().top<innerHeight*.5)s=CARD[i]||s})}
+  if($('#education').getBoundingClientRect().top<mid)s='cap';
+  if($('#contact').getBoundingClientRect().top<mid)s='mail';
+  return s}
+function say(s){bub.textContent=SAY[s];ch.classList.add('talk');clearTimeout(talkT);talkT=setTimeout(()=>ch.classList.remove('talk'),2600)}
+function tick(){
+  const hh=hero.offsetHeight,max=document.documentElement.scrollHeight-innerHeight,y=scrollY;
+  const on=y>hh*.55;ch.classList.toggle('on',on);
+  const pad=Math.max(10,innerWidth*.02),w=ch.offsetWidth;
+  tx=pad+clamp((y-hh*.55)/Math.max(1,max-hh*.55))*(innerWidth-w-pad*2);
+  if(first&&on){cx=tx;first=false}
+  const d=tx-cx;
+  if(RM||Math.abs(d)<.6){cx=tx;ch.classList.remove('walk')}else{cx+=Math.sign(d)*Math.min(Math.abs(d),Math.max(1.6,Math.abs(d)*.09));ch.classList.add('walk');const nd=d>0?1:-1;if(nd!==dir){dir=nd;ch.classList.toggle('left',dir<0)}}
+  ch.style.transform=`translateX(${cx}px)`;
+  if(on){const s=state();if(s!==lastS){lastS=s;ch.dataset.s=s;say(s)}}
+  strokes.forEach(sv=>{const r=sv.getBoundingClientRect(),p=RM?1:clamp((innerHeight*.98-r.top)/(innerHeight*.5));sv.querySelectorAll('path').forEach(pt=>pt.style.strokeDashoffset=1-p)});
+  requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+/* full-screen brush wipe for in-page links */
+const bw=$('#bwipe'),bp=$$('#bwipe path');let wiping=false;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||RM||wiping||a.closest('.cs,.mg')||a.matches('[data-open],[data-mag],[data-ill]'))return;
+  const id=a.getAttribute('href');if(id.length<2)return;const t=document.querySelector(id);if(!t)return;e.preventDefault();wiping=true;bw.classList.add('go');
+  const run=(from,to)=>Promise.all(bp.map((p,i)=>p.animate([{strokeDashoffset:from},{strokeDashoffset:to}],{duration:420,delay:i*45,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'}).finished));
+  run(1,0).then(()=>{scrollTo({top:t.getBoundingClientRect().top+scrollY-20,behavior:'instant'});history.pushState(null,'',id);return new Promise(r=>setTimeout(r,90))}).then(()=>run(0,-1)).then(()=>{bw.classList.remove('go');bp.forEach(p=>p.getAnimations().forEach(a=>a.cancel()));wiping=false})});
+})();
 /* about word reveal */
 const at=$('#aboutTxt');at.innerHTML=at.textContent.split(' ').map(w=>`<span class="wd">${w}</span>`).join(' ');const words=$$('#aboutTxt .wd');
 
@@ -868,7 +1046,7 @@ $('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await 
 
 /* 3D portrait: depth-mapped WebGL so the head turns toward the cursor */
 const hero=$('.hero'),av=$('#avatar'),avi=$('#avi'),img=avi.querySelector('img'),cvf=$('#face'),hfl=$$('.hfl');
-const show=()=>av.classList.add('in');if(img.complete)setTimeout(show,100);else img.addEventListener('load',show);
+$('#meImg').src=img.src;const show=()=>av.classList.add('in');if(img.complete)setTimeout(show,100);else img.addEventListener('load',show);
 let ax=0,ay=0,bx=0,by=0;
 addEventListener('pointermove',e=>{ax=e.clientX/innerWidth*2-1;ay=e.clientY/innerHeight*2-1});
 addEventListener('touchmove',e=>{const t=e.touches[0];if(t){ax=t.clientX/innerWidth*2-1;ay=t.clientY/innerHeight*2-1}},{passive:true});
